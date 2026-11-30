@@ -191,7 +191,7 @@
 .tooltip {
   position: absolute;
   z-index: 20;
-  width: 250px;
+  min-width: 220px;
   padding: 10px 12px;
   color: #fff;
   background: rgba(0, 0, 0, 0.85);
@@ -199,6 +199,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   font-size: 14px;
   text-align: left;
+  white-space: nowrap;
 }
 
 .tooltip.to-right.below { transform: translate(-24px, 28px); }
@@ -218,46 +219,25 @@
 
 .tooltip-close {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  margin: -4px -6px 0 0;
+  width: 20px;
+  height: 20px;
+  margin: -2px -4px 0 0;
   padding: 0;
-  font-size: 18px;
+  font-size: 16px;
+  font-style: normal;
   line-height: 1;
-  color: #bbb;
+  color: rgba(255, 255, 255, 0.6);
   background: none;
   border: 0;
   cursor: pointer;
 }
 
-.tooltip dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 8px;
-}
-
-.tooltip dt {
-  opacity: 0.6;
-}
-
-.tooltip .progress {
-  height: 4px;
-  margin-top: 10px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-}
-
-.tooltip .progress > div {
-  height: 100%;
-  background: var(--green);
-  border-radius: 999px;
-}
-
-.tooltip-foot {
+.tooltip-row + .tooltip-row {
   margin-top: 6px;
-  font-size: 12px;
-  opacity: 0.7;
+}
+
+.tooltip-label {
+  opacity: 0.6;
 }
 
 .map-hint {

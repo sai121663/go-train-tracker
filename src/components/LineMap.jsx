@@ -79,28 +79,26 @@ function TrainTooltip({ train, pinned, onClose }) {
       role="status"
     >
       <div className="tooltip-title">
-        {stationName(train.first.id)} → {stationName(train.last.id)}
+        <span>
+          🚆 {stationName(train.first.id)} GO → {stationName(train.last.id)} GO
+        </span>
         {pinned && (
           <button type="button" className="tooltip-close" onClick={onClose} aria-label="Close">
             ×
           </button>
         )}
       </div>
-      <dl>
-        <dt>Left</dt>
-        <dd>
-          {stationName(train.prev.id)} · {formatClock(train.prev.t)}
-        </dd>
-        <dt>Next</dt>
-        <dd>
-          {stationName(train.next.id)} · {formatClock(train.next.t)}
-        </dd>
-      </dl>
-      <div className="progress" aria-hidden="true">
-        <div style={{ width: `${train.tripProgress * 100}%` }} />
+      <div className="tooltip-row">
+        <span className="tooltip-label">Previous:</span> {stationName(train.prev.id)} GO
       </div>
-      <div className="tooltip-foot">
-        Arrives to {stationName(train.last.id)} GO @ {formatClock(train.last.t)}
+      <div className="tooltip-row">
+        <span className="tooltip-label">Next:</span> {stationName(train.next.id)} GO
+      </div>
+      <div className="tooltip-row">
+        <span className="tooltip-label">Arrives:</span> {formatClock(train.next.t)}
+      </div>
+      <div className="tooltip-row">
+        <strong>{Math.round(train.tripProgress * 100)}%</strong> complete
       </div>
     </div>
   );
