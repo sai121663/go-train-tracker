@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import mapImage from "../assets/Kitchener-Line.png";
+import mapImage from "../assets/Kitchener-Line.svg";
 import { STATIONS, formatClock, stationName } from "../logic/schedule.js";
 import TrainIcon from "./TrainIcon.jsx";
 
@@ -45,11 +45,11 @@ export default function LineMap({ trains, selectedKey, onSelect }) {
           <img
             className="map-image"
             src={mapImage}
-            alt="Kitchener line route map from Union Station to Kitchener"
+            alt="Kitchener line route map from Union Station to Stratford"
             draggable={false}
           />
 
-          {STATIONS.filter((s) => !s.offMap).map((s) => (
+          {STATIONS.map((s) => (
             <span
               key={s.id}
               className={`station-dot${s.id === nextStopId ? " is-next" : ""}`}

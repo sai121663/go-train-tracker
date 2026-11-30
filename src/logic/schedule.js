@@ -4,25 +4,23 @@
 
 export const DAY = 86400;
 
-// Station positions as % of the map image (x from the left, y from the top),
-// measured from the station markers in Kitchener-Line.png
+// Station positions as % of the map image (x from the left, y from the top).
+// They match the station points in src/assets/Kitchener-Line.svg (1200 x 520).
 export const STATIONS = [
-  { id: "UN", name: "Union Station", x: 93.1, y: 72.9 },
-  { id: "BL", name: "Bloor", x: 88.4, y: 62.8 },
-  { id: "MD", name: "Mount Dennis", x: 87.4, y: 54.7 },
-  { id: "WE", name: "Weston", x: 85.7, y: 47.6 },
-  { id: "ET", name: "Etobicoke North", x: 82.2, y: 41.3 },
-  { id: "MA", name: "Malton", x: 76.7, y: 36.8 },
-  { id: "BE", name: "Bramalea", x: 73.1, y: 33.6 },
-  { id: "BR", name: "Brampton Innovation District", x: 67.6, y: 34 },
-  { id: "MO", name: "Mount Pleasant", x: 62.4, y: 33.6 },
-  { id: "GE", name: "Georgetown", x: 55.3, y: 33.1 },
-  { id: "AC", name: "Acton", x: 46.2, y: 31.7 },
-  { id: "GL", name: "Guelph Central", x: 27.8, y: 47.4 },
-  { id: "KI", name: "Kitchener", x: 8.9, y: 56.9 },
-  // Stratford is past the left edge of the map image, so trains heading there
-  // run to the edge and wait; it gets no station dot
-  { id: "SF", name: "Stratford", x: 2.5, y: 58.5, offMap: true },
+  { id: "UN", name: "Union Station", x: 94, y: 87.69 },
+  { id: "BL", name: "Bloor", x: 78, y: 54.04 },
+  { id: "MD", name: "Mount Dennis", x: 75.42, y: 37.5 },
+  { id: "WE", name: "Weston", x: 70.83, y: 26.92 },
+  { id: "ET", name: "Etobicoke North", x: 65.33, y: 17.31 },
+  { id: "MA", name: "Malton", x: 57, y: 17.31 },
+  { id: "BE", name: "Bramalea", x: 50.5, y: 17.31 },
+  { id: "BR", name: "Brampton Innovation District", x: 44, y: 17.31 },
+  { id: "MO", name: "Mount Pleasant", x: 37.5, y: 17.31 },
+  { id: "GE", name: "Georgetown", x: 31, y: 17.31 },
+  { id: "AC", name: "Acton", x: 24.5, y: 17.31 },
+  { id: "GL", name: "Guelph Central", x: 18, y: 17.31 },
+  { id: "KI", name: "Kitchener", x: 11.5, y: 17.31 },
+  { id: "SF", name: "Stratford", x: 5, y: 17.31 },
 ];
 
 const STATION_BY_ID = new Map(STATIONS.map((s) => [s.id, s]));
