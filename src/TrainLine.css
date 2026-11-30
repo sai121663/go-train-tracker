@@ -124,7 +124,7 @@
   width: 100%;
   aspect-ratio: 1200 / 520;
   border-radius: 10px;
-  background: #fff;
+  background: #f6f8f5;
 }
 
 .map-image {
@@ -139,12 +139,18 @@
 
 .station-dot {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 2px solid #1f6f43;
+  border: 2.5px solid #1f6f43;
   background: #fff;
+}
+
+.station-dot.is-major {
+  width: 15px;
+  height: 15px;
+  border-width: 3px;
 }
 
 .station-dot.is-next {
@@ -531,6 +537,11 @@ select:focus-visible {
     width: 6px;
     height: 6px;
     border-width: 1.5px;
+  }
+
+  .map-scroll:not(.is-zoomed) .station-dot.is-major {
+    width: 8px;
+    height: 8px;
   }
 
   .map-scroll:not(.is-zoomed) .station-dot.is-next {

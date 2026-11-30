@@ -5,9 +5,9 @@
 export const DAY = 86400;
 
 // Station positions as % of the map image (x from the left, y from the top).
-// They match the station points in src/assets/Kitchener-Line.svg (1200 x 520).
+// Major (terminal) stations get a bigger dot. They match the station points in src/assets/Kitchener-Line.svg (1200 x 520).
 export const STATIONS = [
-  { id: "UN", name: "Union Station", x: 94, y: 87.69 },
+  { id: "UN", name: "Union Station", x: 94, y: 87.69, major: true },
   { id: "BL", name: "Bloor", x: 78, y: 54.04 },
   { id: "MD", name: "Mount Dennis", x: 75.42, y: 37.5 },
   { id: "WE", name: "Weston", x: 70.83, y: 26.92 },
@@ -19,8 +19,8 @@ export const STATIONS = [
   { id: "GE", name: "Georgetown", x: 31, y: 17.31 },
   { id: "AC", name: "Acton", x: 24.5, y: 17.31 },
   { id: "GL", name: "Guelph Central", x: 18, y: 17.31 },
-  { id: "KI", name: "Kitchener", x: 11.5, y: 17.31 },
-  { id: "SF", name: "Stratford", x: 5, y: 17.31 },
+  { id: "KI", name: "Kitchener", x: 11.5, y: 17.31, major: true },
+  { id: "SF", name: "Stratford", x: 5, y: 17.31, major: true },
 ];
 
 const STATION_BY_ID = new Map(STATIONS.map((s) => [s.id, s]));

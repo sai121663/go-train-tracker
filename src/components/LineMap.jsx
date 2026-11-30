@@ -52,7 +52,7 @@ export default function LineMap({ trains, selectedKey, onSelect }) {
           {STATIONS.map((s) => (
             <span
               key={s.id}
-              className={`station-dot${s.id === nextStopId ? " is-next" : ""}`}
+              className={`station-dot${s.major ? " is-major" : ""}${s.id === nextStopId ? " is-next" : ""}`}
               style={{ left: `${s.x}%`, top: `${s.y}%` }}
               title={s.name}
             />
