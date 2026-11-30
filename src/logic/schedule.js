@@ -85,24 +85,47 @@ export function tripsAround(timetable, weekday) {
 const startOf = (trip) => trip.stops[0].t;
 const endOf = (trip) => trip.stops[trip.stops.length - 1].t;
 
-const STATION_INDEX = new Map(STATIONS.map((s, i) => [s.id, i]));
+// The drawn line also bends between some stations. These are the corner points
+// (same % coordinates) that come after each station, in STATIONS order.
+const BENDS = {
+  UN: [
+    [88, 87.69],
+    [78, 64.62],
+  ],
+  BL: [[78, 43.46]],
+  WE: [[66.67, 17.31]],
+};
 
-// Point a fraction of the way between two stations, following the stations in
-// between, so express trains that skip stops still travel along the drawn line
+// The whole line as one list of points: stations plus the corners between them
+const ROUTE = [];
+const ROUTE_INDEX = new Map();
+for (const s of STATIONS) {
+  ROUTE_INDEX.set(s.id, ROUTE.length);
+  ROUTE.push({ x: s.x, y: s.y });
+  for (const [x, y] of BENDS[s.id] ?? []) ROUTE.push({ x, y });
+}
+
+// The map is 1200 x 520, so a % step across is longer than a % step down
+const distance = (p, q) => Math.hypot(((q.x - p.x) * 1200) / 100, ((q.y - p.y) * 520) / 100);
+
+// Point a fraction of the way between two stations, following the drawn line
+// (through any stations and bends in between), so trains stay on the line even
+// when an express skips stops or the line turns a corner
 function pointAlongLine(fromId, toId, fraction) {
-  const a = STATION_INDEX.get(fromId);
-  const b = STATION_INDEX.get(toId);
+  const a = ROUTE_INDEX.get(fromId);
+  const b = ROUTE_INDEX.get(toId);
   // A stop the app doesn't know yet: hold the train at the station it does know
   if (a == null || b == null) {
-    const known = STATIONS[a ?? b] ?? STATIONS[STATIONS.length - 1];
+    const known = ROUTE[a ?? b] ?? ROUTE[ROUTE.length - 1];
     return { x: known.x, y: known.y };
   }
+
   const step = a <= b ? 1 : -1;
   const path = [];
-  for (let i = a; i !== b + step; i += step) path.push(STATIONS[i]);
+  for (let i = a; i !== b + step; i += step) path.push(ROUTE[i]);
   if (path.length === 1) return { x: path[0].x, y: path[0].y };
 
-  const lengths = path.slice(1).map((p, i) => Math.hypot(p.x - path[i].x, p.y - path[i].y));
+  const lengths = path.slice(1).map((p, i) => distance(path[i], p));
   let remaining = fraction * lengths.reduce((sum, l) => sum + l, 0);
   for (let i = 0; i < lengths.length; i++) {
     if (remaining <= lengths[i] || i === lengths.length - 1) {
