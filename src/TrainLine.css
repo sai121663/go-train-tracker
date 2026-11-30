@@ -123,8 +123,6 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1200 / 520;
-  border-radius: 10px;
-  background: #f6f8f5;
 }
 
 .map-image {
@@ -143,7 +141,7 @@
   height: 11px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 2.5px solid #1f6f43;
+  border: 2.5px solid #25a463;
   background: #fff;
 }
 
@@ -200,7 +198,8 @@
   min-width: 220px;
   padding: 10px 12px;
   color: #fff;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(28, 28, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   font-size: 14px;
