@@ -2,14 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import mapImage from "../assets/Kitchener-Line.png";
 import { STATIONS, formatClock, stationName } from "../logic/schedule.js";
 
+// Below this width the map is too small to read, so it starts fitted to the
+// screen and can be tapped to zoom into a sideways-scrolling view
+const SMALL_SCREEN = "(max-width: 851px)";
+const isSmallScreen = () => window.matchMedia(SMALL_SCREEN).matches;
+
 export default function LineMap({ trains, selectedKey, onSelect }) {
   const [hoveredKey, setHoveredKey] = useState(null);
+  const [zoomed, setZoomed] = useState(false);
   const scrollRef = useRef(null);
 
   const focus = trains.find((t) => t.key === (hoveredKey ?? selectedKey));
   const nextStopId = (focus ?? trains[0])?.next.id;
 
-  // On narrow screens the map scrolls sideways: bring the followed train into view
+  // When zoomed in on a phone, bring the followed train into view when zooming in or
   // when the selection changes (not on every tick, so manual swiping isn't fought).
   const follow = trains.find((t) => t.key === selectedKey) ?? trains[0];
   const followKey = follow?.key;
@@ -17,53 +23,71 @@ export default function LineMap({ trains, selectedKey, onSelect }) {
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || followX == null || el.scrollWidth <= el.clientWidth) return;
-    el.scrollTo({ left: (followX / 100) * el.scrollWidth - el.clientWidth / 2, behavior: "smooth" });
+    el.scrollTo({ left: (followX / 100) * el.scrollWidth - el.clientWidth / 2 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [followKey]);
+  }, [followKey, zoomed]);
+
+  function toggleZoom() {
+    if (isSmallScreen()) setZoomed((z) => !z);
+  }
+
+  function selectTrain(key) {
+    onSelect(key === selectedKey ? null : key);
+    // Tapping a train on the fitted map zooms in on it
+    if (key !== selectedKey && isSmallScreen()) setZoomed(true);
+  }
 
   return (
-    <div className="map-scroll" ref={scrollRef}>
-      <div className="map">
-        <img
-          src={mapImage}
-          alt="Kitchener line route map from Union Station to Kitchener"
-          draggable={false}
-        />
-
-        {STATIONS.map((s) => (
-          <span
-            key={s.id}
-            className={`station-dot${s.id === nextStopId ? " is-next" : ""}`}
-            style={{ left: `${s.x}%`, top: `${s.y}%` }}
-            title={s.name}
+    <>
+      <div className={`map-scroll${zoomed ? " is-zoomed" : ""}`} ref={scrollRef}>
+        <div className="map" onClick={toggleZoom}>
+          <img
+            src={mapImage}
+            alt="Kitchener line route map from Union Station to Kitchener"
+            draggable={false}
           />
-        ))}
 
-        {trains.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            className={`train${t.key === selectedKey ? " is-selected" : ""}`}
-            style={{ left: `${t.x}%`, top: `${t.y}%` }}
-            onMouseEnter={() => setHoveredKey(t.key)}
-            onMouseLeave={() => setHoveredKey(null)}
-            onClick={() => onSelect(t.key === selectedKey ? null : t.key)}
-            aria-pressed={t.key === selectedKey}
-            aria-label={`Train to ${stationName(t.last.id)}, next stop ${stationName(t.next.id)}`}
-          >
-            <span aria-hidden="true">🚆</span>
-          </button>
-        ))}
+          {STATIONS.map((s) => (
+            <span
+              key={s.id}
+              className={`station-dot${s.id === nextStopId ? " is-next" : ""}`}
+              style={{ left: `${s.x}%`, top: `${s.y}%` }}
+              title={s.name}
+            />
+          ))}
 
-        {focus && (
-          <TrainTooltip
-            train={focus}
-            pinned={focus.key === selectedKey}
-            onClose={() => onSelect(null)}
-          />
-        )}
+          {trains.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              className={`train${t.key === selectedKey ? " is-selected" : ""}`}
+              style={{ left: `${t.x}%`, top: `${t.y}%` }}
+              onMouseEnter={() => setHoveredKey(t.key)}
+              onMouseLeave={() => setHoveredKey(null)}
+              onClick={(e) => {
+                e.stopPropagation();
+                selectTrain(t.key);
+              }}
+              aria-pressed={t.key === selectedKey}
+              aria-label={`Train to ${stationName(t.last.id)}, next stop ${stationName(t.next.id)}`}
+            >
+              <span aria-hidden="true">🚆</span>
+            </button>
+          ))}
+
+          {focus && (
+            <TrainTooltip
+              train={focus}
+              pinned={focus.key === selectedKey}
+              onClose={() => onSelect(null)}
+            />
+          )}
+        </div>
       </div>
-    </div>
+      <button type="button" className="map-hint" onClick={() => setZoomed((z) => !z)}>
+        {zoomed ? "Swipe to see more · tap the map to see the whole line" : "Tap the map to zoom in"}
+      </button>
+    </>
   );
 }
 

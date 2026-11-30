@@ -129,7 +129,6 @@ export default function TrainLine() {
         </header>
 
         <LineMap trains={running} selectedKey={selected} onSelect={setSelectedKey} />
-        <p className="map-hint">Swipe the map to see the whole line · tap a train for details</p>
       </main>
     </div>
   );

@@ -480,9 +480,6 @@ select:focus-visible {
     display: none;
   }
 
-  .map {
-    width: max(100%, 820px);
-  }
 
   /* Details live in the trip cards below the map on small screens */
   .tooltip {
@@ -490,14 +487,46 @@ select:focus-visible {
   }
 }
 
-/* Only when the map is wider than the screen and actually scrolls */
+/* Phones: the map starts fitted to the screen; tapping it zooms into a
+   wider view that scrolls sideways */
 @media (max-width: 851px) {
+  .map {
+    cursor: zoom-in;
+  }
+
+  .map-scroll:not(.is-zoomed) .train {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+    border-width: 1.5px;
+  }
+
+  .map-scroll:not(.is-zoomed) .station-dot {
+    width: 6px;
+    height: 6px;
+    border-width: 1.5px;
+  }
+
+  .map-scroll:not(.is-zoomed) .station-dot.is-next {
+    width: 9px;
+    height: 9px;
+  }
+
+  .map-scroll.is-zoomed .map {
+    width: 820px;
+    cursor: zoom-out;
+  }
+
   .map-hint {
     display: block;
-    margin-top: 8px;
+    margin: 8px auto 0;
+    padding: 4px 8px;
+    font: inherit;
     font-size: 12px;
-    text-align: center;
     color: #888;
+    background: none;
+    border: 0;
+    cursor: pointer;
   }
 }
 
