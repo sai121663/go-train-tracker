@@ -1,13 +1,5 @@
+import TrainLine from "./TrainLine";
 
-
-import TrainLine from "./TrainLine"
-
-function App() {
-  return (
-    <div style={{padding: 24}}>
-      <TrainLine />
-    </div>
-  )
+export default function App() {
+  return <TrainLine />;
 }
-
-export default App
