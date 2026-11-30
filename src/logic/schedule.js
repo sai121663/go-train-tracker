@@ -4,21 +4,22 @@
 
 export const DAY = 86400;
 
-// Station positions as % of the map image (x from the left, y from the top)
+// Station positions as % of the map image (x from the left, y from the top),
+// measured from the station markers in Kitchener-Line.png
 export const STATIONS = [
-  { id: "UN", name: "Union Station", x: 93, y: 72 },
-  { id: "BL", name: "Bloor", x: 88.5, y: 61 },
-  { id: "MD", name: "Mount Dennis", x: 87.5, y: 54 },
-  { id: "WE", name: "Weston", x: 86, y: 47 },
-  { id: "ET", name: "Etobicoke North", x: 82, y: 40 },
-  { id: "MA", name: "Malton", x: 77, y: 35 },
-  { id: "BE", name: "Bramalea", x: 73, y: 32.5 },
-  { id: "BR", name: "Brampton Innovation District", x: 67.5, y: 32.5 },
-  { id: "MO", name: "Mount Pleasant", x: 62.5, y: 32.5 },
-  { id: "GE", name: "Georgetown", x: 55.5, y: 32.5 },
-  { id: "AC", name: "Acton", x: 46.5, y: 31 },
-  { id: "GL", name: "Guelph Central", x: 28, y: 46 },
-  { id: "KI", name: "Kitchener", x: 9, y: 55 },
+  { id: "UN", name: "Union Station", x: 93.1, y: 72.9 },
+  { id: "BL", name: "Bloor", x: 88.4, y: 62.8 },
+  { id: "MD", name: "Mount Dennis", x: 87.4, y: 54.7 },
+  { id: "WE", name: "Weston", x: 85.7, y: 47.6 },
+  { id: "ET", name: "Etobicoke North", x: 82.2, y: 41.3 },
+  { id: "MA", name: "Malton", x: 76.7, y: 36.8 },
+  { id: "BE", name: "Bramalea", x: 73.1, y: 33.6 },
+  { id: "BR", name: "Brampton Innovation District", x: 67.6, y: 34 },
+  { id: "MO", name: "Mount Pleasant", x: 62.4, y: 33.6 },
+  { id: "GE", name: "Georgetown", x: 55.3, y: 33.1 },
+  { id: "AC", name: "Acton", x: 46.2, y: 31.7 },
+  { id: "GL", name: "Guelph Central", x: 27.8, y: 47.4 },
+  { id: "KI", name: "Kitchener", x: 8.9, y: 56.9 },
 ];
 
 const STATION_BY_ID = new Map(STATIONS.map((s) => [s.id, s]));

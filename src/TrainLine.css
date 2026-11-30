@@ -531,7 +531,7 @@ button:focus-visible {
   }
 
   .map {
-    width: 820px;
+    width: max(100%, 820px);
   }
 
   /* Details live in the trip cards below the map on small screens */
@@ -539,13 +539,6 @@ button:focus-visible {
     display: none;
   }
 
-  .map-hint {
-    display: block;
-    margin-top: 8px;
-    font-size: 12px;
-    text-align: center;
-    color: var(--muted);
-  }
 
   .panel section,
   .segmented {
@@ -556,6 +549,17 @@ button:focus-visible {
 
   .segmented {
     margin-bottom: 20px;
+  }
+}
+
+/* Only when the map is wider than the screen and actually scrolls */
+@media (max-width: 851px) {
+  .map-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--muted);
   }
 }
 
