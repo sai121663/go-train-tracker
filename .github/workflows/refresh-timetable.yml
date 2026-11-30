@@ -1,0 +1,40 @@
+name: Refresh GO timetable
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC (4:17 AM Toronto)
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write # lets the job push its commit
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download GO Transit GTFS
+        run: curl -fsSL --retry 3 -o gtfs.zip "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/GO-GTFS.zip"
+
+      - name: Build timetable.json
+        run: npm run build:timetable -- gtfs.zip
+
+      - name: Commit if the timetable changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/timetable.json
+          if git diff --cached --quiet; then
+            echo "Timetable unchanged"
+            exit 0
+          fi
+          git commit -m "Refresh GO timetable"
+          git push
