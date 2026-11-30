@@ -55,20 +55,21 @@ export default function TrainLine() {
   return (
     <div className={`app${panelOpen ? "" : " panel-collapsed"}`}>
       <aside className="panel" id="trip-panel" aria-label="Trips" inert={!panelOpen || undefined}>
-        <div className="segmented" role="radiogroup" aria-label="Direction">
+        <label className="panel-heading" htmlFor="direction">
+          🧭 Direction
+        </label>
+        <select
+          id="direction"
+          className="direction-select"
+          value={direction}
+          onChange={(e) => changeDirection(Number(e.target.value))}
+        >
           {DIRECTIONS.map((d) => (
-            <button
-              key={d.value}
-              type="button"
-              role="radio"
-              aria-checked={direction === d.value}
-              className={direction === d.value ? "is-active" : ""}
-              onClick={() => changeDirection(d.value)}
-            >
+            <option key={d.value} value={d.value}>
               {d.label}
-            </button>
+            </option>
           ))}
-        </div>
+        </select>
 
         {loadError && <p className="empty">Couldn't load the timetable. Try refreshing.</p>}
         {!timetable && !loadError && <p className="empty">Loading timetable…</p>}
@@ -76,9 +77,7 @@ export default function TrainLine() {
         {timetable && (
           <>
             <section>
-              <h2 className="section-title">
-                En route <span className="count">{running.length}</span>
-              </h2>
+              <h2 className="panel-heading">🟢 Trains en route ({running.length})</h2>
               {running.length > 0 ? (
                 running.map((t) => (
                   <LiveTripCard
@@ -98,7 +97,7 @@ export default function TrainLine() {
             </section>
 
             <section>
-              <h2 className="section-title">Next departures</h2>
+              <h2 className="panel-heading">🕐 Upcoming trips</h2>
               {upcoming.length > 0 ? (
                 upcoming.map((t) => <UpcomingTripCard key={t.key} trip={t} now={now.sec} />)
               ) : (
@@ -117,9 +116,7 @@ export default function TrainLine() {
         aria-controls="trip-panel"
         aria-label={panelOpen ? "Hide trip list" : "Show trip list"}
       >
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <span aria-hidden="true">{panelOpen ? "◀" : "▶"}</span>
       </button>
 
       <main className="main">

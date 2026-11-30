@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { formatClock, stationName } from "../logic/schedule.js";
 
+const fullName = (id) => `${stationName(id)} GO`;
+
 export function LiveTripCard({ train, selected, onSelect }) {
   const ref = useRef(null);
 
@@ -13,33 +15,33 @@ export function LiveTripCard({ train, selected, onSelect }) {
     <button
       ref={ref}
       type="button"
-      className={`card live-card${selected ? " is-selected" : ""}`}
+      className={`trip-card live-card${selected ? " is-selected" : ""}`}
       onClick={() => onSelect(selected ? null : train.key)}
       aria-pressed={selected}
     >
-      <div className="card-route">
-        {stationName(train.first.id)} → {stationName(train.last.id)}
-      </div>
+      <span className="trip-route">
+        🚆 {fullName(train.first.id)} → {fullName(train.last.id)}
+      </span>
 
-      <div className="live-next">
-        <span className="label">Next stop</span>
-        <span className="live-next-name">{stationName(train.next.id)}</span>
-        <span className="live-next-time">{formatClock(train.next.t)}</span>
-      </div>
+      <span className="trip-detail">
+        Departed: <strong>{fullName(train.prev.id)}</strong>
+      </span>
+      <span className="trip-detail">
+        Next: <strong>{fullName(train.next.id)}</strong>
+      </span>
+      <span className="trip-arrives">
+        Arrives: <strong>{formatClock(train.next.t)}</strong>
+      </span>
 
-      <div className="card-meta">
-        Left {stationName(train.prev.id)} at {formatClock(train.prev.t)}
-      </div>
+      <span className="badge badge-live">EN ROUTE</span>
 
-      <div className="progress" aria-hidden="true">
-        <div style={{ width: `${train.tripProgress * 100}%` }} />
-      </div>
-      <div className="card-meta progress-label">
-        <span>{Math.round(train.tripProgress * 100)}% of trip</span>
-        <span>
-          Arrives {stationName(train.last.id)} {formatClock(train.last.t)}
-        </span>
-      </div>
+      <span className="trip-progress" aria-hidden="true">
+        <span style={{ width: `${train.tripProgress * 100}%` }} />
+      </span>
+      <span className="trip-progress-label">
+        {Math.round(train.tripProgress * 100)}% of trip · arrives {fullName(train.last.id)}{" "}
+        {formatClock(train.last.t)}
+      </span>
     </button>
   );
 }
@@ -48,25 +50,25 @@ export function UpcomingTripCard({ trip, now }) {
   const mins = Math.max(0, Math.ceil((trip.first.t - now) / 60));
   const urgency = mins < 10 ? "soon" : mins < 30 ? "near" : "later";
   const value = mins < 60 ? mins : `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")}`;
-  const unit = mins < 60 ? "min" : "hr";
 
   return (
-    <div className="card upcoming-card">
+    <div className="trip-card upcoming-card">
       <div className="upcoming-info">
-        <div className="card-route">
-          {stationName(trip.first.id)} → {stationName(trip.last.id)}
+        <div className="trip-route">
+          🚆 {fullName(trip.first.id)} → {fullName(trip.last.id)}
         </div>
-        <div className="card-meta">
-          Departs {formatClock(trip.first.t)}
-          {trip.tomorrow && <span className="tag">Tomorrow</span>}
-        </div>
+        <span className={`badge ${trip.tomorrow ? "badge-tomorrow" : "badge-scheduled"}`}>
+          {trip.tomorrow ? "TOMORROW" : "SCHEDULED"}
+        </span>
+        <div className="upcoming-departs">Departs {formatClock(trip.first.t)}</div>
       </div>
+
       <div
         className={`countdown ${urgency}`}
         aria-label={mins < 60 ? `in ${mins} minutes` : `in ${value} hours`}
       >
         <span className="countdown-value">{value}</span>
-        <span className="countdown-unit">{unit}</span>
+        <span className="countdown-unit">{mins < 60 ? "MIN" : "HR"}</span>
       </div>
     </div>
   );

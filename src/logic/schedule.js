@@ -26,8 +26,8 @@ const STATION_BY_ID = new Map(STATIONS.map((s) => [s.id, s]));
 export const stationName = (id) => STATION_BY_ID.get(id)?.name ?? id;
 
 export const DIRECTIONS = [
-  { value: 0, label: "To Kitchener", terminus: "Kitchener" },
-  { value: 1, label: "To Union", terminus: "Union" },
+  { value: 0, label: "Towards Kitchener", terminus: "Kitchener" },
+  { value: 1, label: "Towards Union", terminus: "Union" },
 ];
 
 const torontoParts = new Intl.DateTimeFormat("en-CA", {
