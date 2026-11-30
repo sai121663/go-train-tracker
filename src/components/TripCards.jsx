@@ -33,7 +33,7 @@ export function LiveTripCard({ train, selected, onSelect }) {
         Arrives: <strong>{formatClock(train.next.t)}</strong>
       </span>
 
-      <span className="badge badge-live">EN ROUTE</span>
+      <span className="badge badge-live">ACTIVE</span>
 
       <span className="trip-progress" aria-hidden="true">
         <span style={{ width: `${train.tripProgress * 100}%` }} />

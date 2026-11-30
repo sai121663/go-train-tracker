@@ -76,7 +76,7 @@ export default function TrainLine() {
         {timetable && (
           <>
             <section>
-              <h2 className="panel-heading">🟢 Trains en route ({running.length})</h2>
+              <h2 className="panel-heading">🟢 Active trains ({running.length})</h2>
               {running.length > 0 ? (
                 running.map((t) => (
                   <LiveTripCard
