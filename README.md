@@ -1,18 +1,25 @@
-# React + Vite
+# Kitchener GO Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Shows where Kitchener line GO trains are right now, and the next departures in each direction.
+Live at https://kitchenerlinetracker.vercel.app/
 
-Currently, two official plugins are available:
+Train positions are **estimated from GO Transit's published timetable** (GTFS), not live GPS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Running it
 
-## React Compiler
+```
+npm install
+npm run dev
+```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Updating the timetable
 
-Note: This will impact Vite dev & build performances.
+1. Export GO's GTFS feed as JSON into `gtfs-raw/` (`trips.json`, `stop_times_kitchener.json`, `calendar_dates.json`).
+2. Run `npm run build:timetable`. This writes `public/timetable.json`, which is all the app loads.
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/logic/schedule.js`: station positions, Toronto time, which trains are running and where
+- `src/components/LineMap.jsx`: the route map with stations, trains and the train detail card
+- `src/components/TripCards.jsx`: en route and upcoming trip cards
+- `scripts/build-timetable.mjs`: turns the raw GTFS export into the slim timetable
