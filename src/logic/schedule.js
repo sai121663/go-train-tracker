@@ -20,6 +20,9 @@ export const STATIONS = [
   { id: "AC", name: "Acton", x: 46.2, y: 31.7 },
   { id: "GL", name: "Guelph Central", x: 27.8, y: 47.4 },
   { id: "KI", name: "Kitchener", x: 8.9, y: 56.9 },
+  // Stratford is past the left edge of the map image, so trains heading there
+  // run to the edge and wait; it gets no station dot
+  { id: "SF", name: "Stratford", x: 2.5, y: 58.5, offMap: true },
 ];
 
 const STATION_BY_ID = new Map(STATIONS.map((s) => [s.id, s]));
@@ -91,6 +94,11 @@ const STATION_INDEX = new Map(STATIONS.map((s, i) => [s.id, i]));
 function pointAlongLine(fromId, toId, fraction) {
   const a = STATION_INDEX.get(fromId);
   const b = STATION_INDEX.get(toId);
+  // A stop the app doesn't know yet: hold the train at the station it does know
+  if (a == null || b == null) {
+    const known = STATIONS[a ?? b] ?? STATIONS[STATIONS.length - 1];
+    return { x: known.x, y: known.y };
+  }
   const step = a <= b ? 1 : -1;
   const path = [];
   for (let i = a; i !== b + step; i += step) path.push(STATIONS[i]);

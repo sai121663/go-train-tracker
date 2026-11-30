@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { formatClock, stationName } from "../logic/schedule.js";
+import TrainIcon from "./TrainIcon.jsx";
 
 const fullName = (id) => `${stationName(id)} GO`;
 
@@ -20,7 +21,7 @@ export function LiveTripCard({ train, selected, onSelect }) {
       aria-pressed={selected}
     >
       <span className="trip-route">
-        🚆 {fullName(train.first.id)} → {fullName(train.last.id)}
+        <TrainIcon /> {fullName(train.first.id)} → {fullName(train.last.id)}
       </span>
 
       <span className="trip-detail">
@@ -54,7 +55,7 @@ export function UpcomingTripCard({ trip, now }) {
     <div className="trip-card upcoming-card">
       <div className="upcoming-info">
         <div className="trip-route">
-          🚆 {fullName(trip.first.id)} → {fullName(trip.last.id)}
+          <TrainIcon /> {fullName(trip.first.id)} → {fullName(trip.last.id)}
         </div>
         <span className={`badge ${trip.tomorrow ? "badge-tomorrow" : "badge-scheduled"}`}>
           {trip.tomorrow ? "TOMORROW" : "SCHEDULED"}

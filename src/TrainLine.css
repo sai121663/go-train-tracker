@@ -127,7 +127,7 @@
   background: #fff;
 }
 
-.map img {
+.map-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -206,6 +206,28 @@
 .tooltip.to-right.above { transform: translate(-24px, calc(-100% - 28px)); }
 .tooltip.to-left.below { transform: translate(calc(-100% + 24px), 28px); }
 .tooltip.to-left.above { transform: translate(calc(-100% + 24px), calc(-100% - 28px)); }
+
+/* GO train picture used for every train icon */
+.train-icon {
+  display: inline-block;
+  height: 1.15em;
+  width: auto;
+  vertical-align: -0.25em;
+  margin-right: 2px;
+}
+
+.title-icon {
+  height: 1em;
+  vertical-align: -0.12em;
+  margin-right: 6px;
+}
+
+.train .train-icon {
+  width: 30px;
+  height: auto;
+  margin: 0;
+  vertical-align: middle;
+}
 
 .tooltip-title {
   display: flex;
@@ -499,6 +521,10 @@ select:focus-visible {
     height: 26px;
     font-size: 14px;
     border-width: 1.5px;
+  }
+
+  .map-scroll:not(.is-zoomed) .train .train-icon {
+    width: 19px;
   }
 
   .map-scroll:not(.is-zoomed) .station-dot {

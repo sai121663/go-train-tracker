@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import mapImage from "../assets/Kitchener-Line.png";
 import { STATIONS, formatClock, stationName } from "../logic/schedule.js";
+import TrainIcon from "./TrainIcon.jsx";
 
 // Below this width the map is too small to read, so it starts fitted to the
 // screen and can be tapped to zoom into a sideways-scrolling view
@@ -42,12 +43,13 @@ export default function LineMap({ trains, selectedKey, onSelect }) {
       <div className={`map-scroll${zoomed ? " is-zoomed" : ""}`} ref={scrollRef}>
         <div className="map" onClick={toggleZoom}>
           <img
+            className="map-image"
             src={mapImage}
             alt="Kitchener line route map from Union Station to Kitchener"
             draggable={false}
           />
 
-          {STATIONS.map((s) => (
+          {STATIONS.filter((s) => !s.offMap).map((s) => (
             <span
               key={s.id}
               className={`station-dot${s.id === nextStopId ? " is-next" : ""}`}
@@ -71,7 +73,7 @@ export default function LineMap({ trains, selectedKey, onSelect }) {
               aria-pressed={t.key === selectedKey}
               aria-label={`Train to ${stationName(t.last.id)}, next stop ${stationName(t.next.id)}`}
             >
-              <span aria-hidden="true">🚆</span>
+              <TrainIcon />
             </button>
           ))}
 
@@ -104,7 +106,7 @@ function TrainTooltip({ train, pinned, onClose }) {
     >
       <div className="tooltip-title">
         <span>
-          🚆 {stationName(train.first.id)} GO → {stationName(train.last.id)} GO
+          <TrainIcon /> {stationName(train.first.id)} GO → {stationName(train.last.id)} GO
         </span>
         {pinned && (
           <button type="button" className="tooltip-close" onClick={onClose} aria-label="Close">

@@ -11,6 +11,7 @@ import {
   upcomingTrips,
 } from "./logic/schedule.js";
 import "./TrainLine.css";
+import TrainIcon from "./components/TrainIcon.jsx";
 
 export default function TrainLine() {
   const [timetable, setTimetable] = useState(null);
@@ -121,7 +122,7 @@ export default function TrainLine() {
       <main className="main">
         <header className="header">
           <h1>
-            <span aria-hidden="true">🚆</span> Kitchener Line
+            <TrainIcon className="title-icon" /> Kitchener Line
           </h1>
           <div className="clock">
             {formatClock(now.sec, true)} <span>ET</span>
