@@ -48,6 +48,7 @@ export function LiveTripCard({ train, selected, onSelect }) {
 
 export function UpcomingTripCard({ trip, now }) {
   const mins = Math.max(0, Math.ceil((trip.first.t - now) / 60));
+  const hours = Math.floor(mins / 60);
   const urgency = mins < 10 ? "soon" : mins < 30 ? "near" : "later";
 
   return (
@@ -64,10 +65,10 @@ export function UpcomingTripCard({ trip, now }) {
 
       <div
         className={`countdown ${urgency}`}
-        aria-label={mins < 60 ? `in ${mins} minutes` : "in more than an hour"}
+        aria-label={mins < 60 ? `in ${mins} minutes` : `in more than ${hours} hour${hours > 1 ? "s" : ""}`}
       >
-        <span className="countdown-value">{mins < 60 ? mins : "1+"}</span>
-        <span className="countdown-unit">{mins < 60 ? "MIN" : "HOUR"}</span>
+        <span className="countdown-value">{mins < 60 ? mins : `${hours}+`}</span>
+        <span className="countdown-unit">{mins < 60 ? "MIN" : hours > 1 ? "HOURS" : "HOUR"}</span>
       </div>
     </div>
   );
