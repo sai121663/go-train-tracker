@@ -4,7 +4,6 @@ import { LiveTripCard, UpcomingTripCard } from "./components/TripCards.jsx";
 import {
   DIRECTIONS,
   formatClock,
-  formatFeedMonth,
   runningTrips,
   stationName,
   torontoNow,
@@ -127,12 +126,6 @@ export default function TrainLine() {
           <div className="clock">
             {formatClock(now.sec, true)} <span>ET</span>
           </div>
-          {timetable && (
-            <p className="data-note">
-              Train positions are estimated from GO's {formatFeedMonth(timetable.source.to)} timetable,
-              not live GPS.
-            </p>
-          )}
         </header>
 
         <LineMap trains={running} selectedKey={selected} onSelect={setSelectedKey} />

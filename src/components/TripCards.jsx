@@ -39,8 +39,7 @@ export function LiveTripCard({ train, selected, onSelect }) {
         <span style={{ width: `${train.tripProgress * 100}%` }} />
       </span>
       <span className="trip-progress-label">
-        {Math.round(train.tripProgress * 100)}% of trip · arrives {fullName(train.last.id)}{" "}
-        {formatClock(train.last.t)}
+        Arrives to {fullName(train.last.id)} @ {formatClock(train.last.t)}
       </span>
     </button>
   );

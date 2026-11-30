@@ -62,12 +62,6 @@ export function formatClock(sec, withSeconds = false) {
   return `${h % 12 || 12}:${pad(m)}${withSeconds ? ":" + pad(s % 60) : ""} ${suffix}`;
 }
 
-// "20260424" -> "Apr 2026"
-export function formatFeedMonth(yyyymmdd) {
-  if (!yyyymmdd) return "";
-  const d = new Date(Date.UTC(+yyyymmdd.slice(0, 4), +yyyymmdd.slice(4, 6) - 1, 1));
-  return d.toLocaleDateString("en-CA", { month: "short", year: "numeric", timeZone: "UTC" });
-}
 
 // Trips from yesterday, today and tomorrow, with times relative to today's midnight.
 // Yesterday is needed for trains still running after midnight; tomorrow for the

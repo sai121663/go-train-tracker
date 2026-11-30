@@ -100,7 +100,7 @@ function TrainTooltip({ train, pinned, onClose }) {
         <div style={{ width: `${train.tripProgress * 100}%` }} />
       </div>
       <div className="tooltip-foot">
-        {Math.round(train.tripProgress * 100)}% of trip · arrives {formatClock(train.last.t)}
+        Arrives to {stationName(train.last.id)} GO @ {formatClock(train.last.t)}
       </div>
     </div>
   );
